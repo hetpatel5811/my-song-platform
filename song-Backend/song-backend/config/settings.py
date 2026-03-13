@@ -14,11 +14,8 @@ import os
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# --- Env loader (works even without python-dotenv) ---
-# If you install python-dotenv: pip install python-dotenv
 from dotenv import load_dotenv
 load_dotenv(dotenv_path=str(BASE_DIR / ".env"), override=True)
-print("ENV LOADED DB_HOST=", os.getenv("DB_HOST"))
 
 def env(key: str, default: str | None = None) -> str:
     val = os.getenv(key, default)
